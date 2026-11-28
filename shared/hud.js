@@ -645,7 +645,7 @@ class HudApp {
         this.layouts.onChange(() => this._rebuild());
         ctx.settings.onChange((key) => {
             // a theme or layout picked anywhere (the page asks first, the kit's All settings list doesn't): no longer stepping aside
-            if (['hudLayout', 'inComfort', 'inSport', 'inEco', 'inHybrid', 'inElectric', 'byMode'].indexOf(key) >= 0 && this.screen.yielded) this.screen.release();
+            if (['hudLayout', 'inComfort', 'inSport', 'inSportPlus', 'inEco', 'inHybrid', 'inElectric', 'byMode'].indexOf(key) >= 0 && this.screen.yielded) this.screen.release();
             if (PLACE_KEYS.indexOf(key) >= 0) this._guard('place', () => this._place());
             else if (LIVE_KEYS.indexOf(key) >= 0) this.widgets.forEach((x) => { x.last = null; });
             else if (key !== 'demo') this._rebuild(); else this._status();
@@ -1252,9 +1252,15 @@ class HudApp {
             const p = this.setting(POWER_KEY[this.powertrain]);
             if (p && p !== 'same') return p;
         }
-        if (this.setting('byMode') === true && this.driveMode && MODE_KEY[this.driveMode]) {
-            const v = this.setting(MODE_KEY[this.driveMode]);
-            if (v) return v;
+        if (this.setting('byMode') === true) {
+            if (this.driveMode === 'sport' && this.driveVariant === 'plus') {
+                const plus = this.setting('inSportPlus');
+                if (plus) return plus;
+            }
+            if (this.driveMode && MODE_KEY[this.driveMode]) {
+                const v = this.setting(MODE_KEY[this.driveMode]);
+                if (v) return v;
+            }
         }
         return this.setting('hudLayout');
     }

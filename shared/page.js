@@ -39,7 +39,7 @@ const RAIL = { x: 16, y: 54, w: 252, h: 66, gap: 8 };
 const RAIL7 = { x: 16, y: 54, w: 252, h: 58, gap: 6 };     // seven tabs or more: a little shorter, so they fit
 const RAIL8 = { x: 16, y: 54, w: 252, h: 50, gap: 4 };     // eight tabs (with About): shorter still
 const CX = 300, CR = 1584, CW = CR - CX;
-const MODES = [['inComfort', 'Comfort'], ['inSport', 'Sport'], ['inEco', 'Eco Pro'], ['inHybrid', 'Hybrid'], ['inElectric', 'Electric']];
+const MODES = [['inComfort', 'Comfort'], ['inSport', 'Sport'], ['inSportPlus', 'Sport+'], ['inEco', 'Eco Pro'], ['inHybrid', 'Hybrid'], ['inElectric', 'Electric']];
 const MODE_KEY = { comfort: 'inComfort', sport: 'inSport', eco: 'inEco' };
 const POWER_KEY = { hybrid: 'inHybrid', electric: 'inElectric' };
 const TAB = {
@@ -146,6 +146,7 @@ class Page {
     lookKey() {
         const m = this.hud.driveMode, pk = this.hud.powertrain ? POWER_KEY[this.hud.powertrain] : null;
         if (this.get('byMode') === true && pk && this.get(pk) !== 'same') return pk;          // the hybrid / electric theme is the one showing
+        if (this.get('byMode') === true && m === 'sport' && this.hud.driveVariant === 'plus') return 'inSportPlus';
         return this.get('byMode') === true && MODE_KEY[m] ? MODE_KEY[m] : 'hudLayout';
     }
 
@@ -337,7 +338,7 @@ class Page {
         cv.text(this.yieldNote() || this.tag(shown), rx, py + 58, 17, this.yieldNote() ? '#e0a340' : C.dim, { literal: true });
         const y = this.toggleRow(cv, rx, py + 72, rw, 'Change with the drive mode', 'byMode', 46);
         if (this.get('byMode') === true) {
-            const now = MODE_KEY[this.hud.driveMode], pnow = this.hud.powertrain ? POWER_KEY[this.hud.powertrain] : null, cw = (rw - 12 * (MODES.length - 1)) / MODES.length;
+            const now = this.hud.driveMode === 'sport' && this.hud.driveVariant === 'plus' ? 'inSportPlus' : MODE_KEY[this.hud.driveMode], pnow = this.hud.powertrain ? POWER_KEY[this.hud.powertrain] : null, cw = (rw - 12 * (MODES.length - 1)) / MODES.length;
             MODES.forEach((m, i) => this.modeCell(cv, rx + i * (cw + 12), y, cw, m[1] + (m[0] === now || m[0] === pnow ? ' · now' : ''), m[0]));
         } else this.pickRow(cv, rx, y, rw, 'Theme', 'hudLayout', (v) => this.layoutName(v), 52);
         // the gallery, two rows: a tap shows that theme (in the drive mode the car is in, when it changes with it)
@@ -926,7 +927,7 @@ function lockIcon(cv, x, y, c) {
     cv.line(x + 8.5, y - 4, x + 8.5, y + 1, 3, c);
     cv.roundRect(x - 13, y, 26, 19, 4, c);
 }
-const LOOK_KEYS = ['hudLayout', 'inComfort', 'inSport', 'inEco', 'inHybrid', 'inElectric'];
+const LOOK_KEYS = ['hudLayout', 'inComfort', 'inSport', 'inSportPlus', 'inEco', 'inHybrid', 'inElectric'];
 const WARN_KEYS = ['warnOil', 'warnCoolant', 'warnBoost'];
 /** A warning limit as the page shows it, in the display units: "266 °F", "1.2 bar", "Off". */
 function warnText(k, v, us) {

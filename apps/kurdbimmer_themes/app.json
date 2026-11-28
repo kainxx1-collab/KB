@@ -2,7 +2,7 @@
   "id": "kurdbimmer_themes",
   "title": "KurdBimmer Themes",
   "description": "Eighteen full-screen cluster themes with a Kurdish (Sorani) interface. By FDX100. Needs cluster-render.",
-  "version": "0.35.0",
+  "version": "0.36.0",
   "vendor": "custom",
   "loggingId": "OAC1",
   "iconGlyph": "kurd",
@@ -336,6 +336,110 @@
       "label": "In Sport",
       "type": "choice",
       "default": "apex",
+      "options": [
+        [
+          "off",
+          "Off (BMW's own cluster)"
+        ],
+        [
+          "apex",
+          "Apex"
+        ],
+        [
+          "alpina",
+          "Alpina"
+        ],
+        [
+          "concept",
+          "Concept"
+        ],
+        [
+          "live",
+          "Live Cockpit"
+        ],
+        [
+          "eco",
+          "Eco"
+        ],
+        [
+          "classic",
+          "Classic"
+        ],
+        [
+          "classic_map",
+          "Classic Map"
+        ],
+        [
+          "night",
+          "Night Drive"
+        ],
+        [
+          "mdigital",
+          "M Digital"
+        ],
+        [
+          "bluedials",
+          "Blue Dials"
+        ],
+        [
+          "epower",
+          "ePower"
+        ],
+        [
+          "rain",
+          "Digital Rain"
+        ],
+        [
+          "neon",
+          "Neon City"
+        ],
+        [
+          "glass",
+          "Glass"
+        ],
+        [
+          "e46",
+          "E46 M3"
+        ],
+        [
+          "hybrid",
+          "Hybrid"
+        ],
+        [
+          "luxe",
+          "Luxe"
+        ],
+        [
+          "arcd",
+          "Arc Digital"
+        ],
+        [
+          "starlight",
+          "Starlight"
+        ],
+        [
+          "dewdrop",
+          "Dewdrop"
+        ],
+        [
+          "cream",
+          "Cream"
+        ],
+        [
+          "radar",
+          "Radar"
+        ],
+        [
+          "radarred",
+          "Radar Red"
+        ]
+      ]
+    },
+    {
+      "key": "inSportPlus",
+      "label": "In Sport+",
+      "type": "choice",
+      "default": "off",
       "options": [
         [
           "off",
